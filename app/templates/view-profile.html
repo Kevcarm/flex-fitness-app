@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h4>{{ member.first_name }} {{ member.last_name }}</h4>
+    <p><strong>Email:</strong> {{ member.email }}</p>
+    <p><strong>Gender:</strong> {{ member.gender or 'N/A' }}</p>
+  </div>
+</div>
+{% endblock %}
