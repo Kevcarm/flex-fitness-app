@@ -102,6 +102,20 @@
 
       <h1 class="mb-4">Welcome back, {{ user.first_name }}!</h1>
 
+<!-- ✅ Trainer messages section -->
+{% if user.trainer_id %}
+<div class="alert alert-info d-flex justify-content-between align-items-center">
+  <div>
+    <strong>You have messages from your trainer.</strong>
+  </div>
+  <a href="{{ url_for('member.view_messages') }}" class="btn btn-sm btn-primary">
+    View Messages
+  </a>
+</div>
+{% endif %}
+<!-- ✅ END Trainer messages section -->
+
+
       <div class="row">
         <div class="col-12">
           {% if view == 'profile' %}
@@ -614,12 +628,12 @@
                     ></div>
                   </div>
                   <div class="small mt-1" id="proteinProgressText">
-                    {% if protein_target %}
-                      <span class="text-muted">{{ totals.protein | round(1) }} / {{ protein_target | round(1) }} g</span>
-                    {% else %}
-                      <span class="text-muted">No target set</span>
-                    {% endif %}
-                  </div>
+  {% if protein_target %}
+    <span class="text-muted">{{ (totals.protein | default(0)) | round(1) }} / {{ (protein_target | default(0)) | round(1) }} g</span>
+  {% else %}
+    <span class="text-muted">No target set</span>
+  {% endif %}
+</div>
                 </div>
               </div>
             </div>
@@ -642,12 +656,12 @@
                     ></div>
                   </div>
                   <div class="small mt-1" id="carbsProgressText">
-                    {% if carbs_target %}
-                      <span class="text-muted">{{ totals.carbs | round(1) }} / {{ carbs_target | round(1) }} g</span>
-                    {% else %}
-                      <span class="text-muted">No target set</span>
-                    {% endif %}
-                  </div>
+  {% if carbs_target %}
+    <span class="text-muted">{{ (totals.carbs | default(0)) | round(1) }} / {{ (carbs_target | default(0)) | round(1) }} g</span>
+  {% else %}
+    <span class="text-muted">No target set</span>
+  {% endif %}
+</div>
                 </div>
               </div>
             </div>
@@ -670,12 +684,12 @@
                     ></div>
                   </div>
                   <div class="small mt-1" id="fatsProgressText">
-                    {% if fats_target %}
-                      <span class="text-muted">{{ totals.fat | round(1) }} / {{ fats_target | round(1) }} g</span>
-                    {% else %}
-                      <span class="text-muted">No target set</span>
-                    {% endif %}
-                  </div>
+  {% if fats_target %}
+    <span class="text-muted">{{ (totals.fat | default(0)) | round(1) }} / {{ (fats_target | default(0)) | round(1) }} g</span>
+  {% else %}
+    <span class="text-muted">No target set</span>
+  {% endif %}
+</div>
                 </div>
               </div>
             </div>

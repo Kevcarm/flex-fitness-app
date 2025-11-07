@@ -22,8 +22,14 @@ from app.services.nutrition import (
 from sqlalchemy import or_, and_
 from datetime import datetime, date
 import calendar as _calendar
+from app.models import Message
+from app import db
+from flask_login import login_required, current_user
+
+
 
 member_bp = Blueprint('member', __name__, url_prefix='/member')
+member = member_bp
 
 ACTIVITY_LEVELS = [
     (1.2, "Sedentary (1.2)"),
@@ -1261,3 +1267,10 @@ def logout():
     session.clear()  # Clears the entire session
     flash("You have been logged out successfully.", "success")
     return redirect(url_for("auth.login_member"))
+
+@member.route('/messages', methods=['GET'])
+@login_required
+def view_messages():
+    messages = Message.query.filter_by(client_id=current_user.id).order_by(Message.timestamp.desc()).all()
+    return render_template("client_messages.html", messages=messages)
+

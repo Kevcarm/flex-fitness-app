@@ -2,6 +2,7 @@ from app import db, login_manager
 from datetime import datetime
 import string, random
 from flask_login import UserMixin
+from . import db
 
 class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
@@ -316,3 +317,10 @@ class WorkoutSet(db.Model):
     weight = db.Column(db.Float)
 
     template_exercise = db.relationship('TemplateExercise')
+
+class Message(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    trainer_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    client_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    timestamp = db.Column(db.DateTime, default=datetime.utcnow)

@@ -24,8 +24,11 @@ from app.services.nutrition import (
     MEAL_SLOT_LABELS,
 )
 from sqlalchemy import or_
+from app.models import User, Message
+from app import db
+from datetime import date
 
-trainer_bp = Blueprint('trainer', __name__, url_prefix='/trainer')
+trainer_bp = Blueprint("trainer", __name__, url_prefix="/trainer")
 
 @trainer_bp.route('/dashboard-trainer')
 @login_required
@@ -667,3 +670,37 @@ def create_custom_food():
             "fats_g": food.fats_g or 0
         }
     })
+
+trainer = Blueprint('trainer', __name__)
+
+from datetime import date
+
+@trainer_bp.route("/send_message/<int:client_id>", methods=["GET", "POST"])
+@login_required
+def send_message(client_id):
+    client = User.query.get_or_404(client_id)
+
+    if request.method == "POST":
+        content = request.form.get("content", "").strip()
+
+        if not content:
+            flash("Message cannot be empty.", "warning")
+            return redirect(url_for("trainer.send_message", client_id=client_id))
+
+        message = Message(
+            trainer_id=current_user.id,
+            client_id=client.id,
+            content=content
+        )
+        db.session.add(message)
+        db.session.commit()
+
+        flash("Message sent successfully!", "success")
+        return redirect(url_for("trainer.dashboard_trainer"))
+
+    return render_template(
+        "trainer_send_message.html",
+        client=client,
+        trainer=current_user,
+        today=date.today()
+    )

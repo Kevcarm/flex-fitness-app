@@ -1,0 +1,16 @@
+{% extends "dashboard-trainer.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Message {{ client.first_name }} {{ client.last_name }}</h2>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label for="content" class="form-label">Message</label>
+            <textarea class="form-control" id="content" name="content" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <a href="{{ url_for('trainer.dashboard_trainer') }}" class="btn btn-secondary ms-2">Back</a>
+    </form>
+</div>
+{% endblock %}

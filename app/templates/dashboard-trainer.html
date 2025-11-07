@@ -91,8 +91,11 @@
                 <td class="text-center">{{ '%.1f' | format(client.macros.protein) }}</td>
                 <td class="text-center">{{ '%.1f' | format(client.macros.carbs) }}</td>
                 <td class="text-center">{{ '%.1f' | format(client.macros.fats) }}</td>
+
+                <!-- ✅ UPDATED ACTIONS SECTION -->
                 <td class="text-end">
                   <a href="{{ url_for('trainer.client_detail', member_id=client.record.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+                  <a href="{{ url_for('trainer.send_message', client_id=client.record.id) }}" class="btn btn-sm btn-primary ms-1">Message</a>
                 </td>
               </tr>
             {% endfor %}
